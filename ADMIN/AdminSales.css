@@ -1,0 +1,271 @@
+:root {
+  --primary-color: #3E2723;
+  --secondary-color: #A1887F;
+  --accent-color: #FBC02D;
+  --background-color: #FDFBF9;
+  --text-color: #ffffff;
+  --hover-color: #6D4C41;
+  --hover-text-color: #2D2D2D;
+  --card-radius: 12px;
+  --box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  --transition-speed: 0.3s;
+  --font-stack: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* === Prevent Scrolling === */
+html, body {
+  overflow: hidden;
+  height: 100%;
+}
+
+/* === Base Styles === */
+body {
+  margin: 0;
+  font-family: var(--font-stack);
+  background-color: var(--background-color);
+  color: #333;
+}
+
+.logo {
+  width: 170px;
+  margin: 0 auto 20px;
+  display: block;
+}
+
+/* === Navbar === */
+.navbar {
+  width: 220px;
+  height: 100vh;
+  background-color: var(--primary-color);
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 15px;
+  box-shadow: var(--box-shadow);
+}
+
+.navbar h2 {
+  color: var(--accent-color);
+  margin-bottom: 30px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* === Navbar Links and Logout === */
+.navbar a,
+.logout a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-color);
+    text-decoration: none;
+    margin: 10px 0;
+    padding: 12px 20px;
+    border-radius: var(--card-radius);
+    font-weight: 500;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* === Change button hover for general navbar links === */
+.navbar a:hover {
+    background-color: var(--hover-color);
+    color: var(--accent-color);
+}
+
+/* === Change button hover specifically for logout link === */
+.logout a:hover {
+    background-color: #ed2939; /* Set the hover color to red */
+    color: #fff; /* Optional: set text color to white */
+}
+
+.logout {
+    margin-top: auto;
+    padding-bottom: 20px;
+}
+
+/* === Header === */
+.header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 20px;
+  margin-left: 220px;
+  background-color: var(--primary-color);
+  color: var(--text-color);
+  box-shadow: var(--box-shadow);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+}
+
+/* === Main Content === */
+.main-content {
+  margin-left: 240px;
+  padding: 30px;
+  transition: margin-left var(--transition-speed);
+}
+/* Sales Report Section */
+.sales-report {
+  margin-left: 240px;
+  padding: 30px;
+  background-color: #ffffff;
+  min-height: 100vh;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+}
+
+.sales-report h2 {
+  font-size: 26px;
+  margin: 0 0 16px 0; /* top, right, bottom, left */
+  padding: 10px 0;     /* top & bottom padding for spacing */
+  color: var(--primary-color);
+}
+
+/* Filter section for single date filter */
+.filter-section {
+  display: flex;
+  justify-content: space-between; /* This will push the filters to the left and right */
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+  padding: 10px;
+  background-color: #f4f4f4;
+  border-radius: 8px;
+}
+
+.filter-section label {
+  font-weight: 600;
+  margin-right: 5px;
+}
+
+.filter-section input,
+.filter-section select {
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.filter-section input:focus,
+.filter-section select:focus {
+  border-color: var(--primary-color);  /* Replace with your primary color */
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Increased width for the search bar */
+.search-section input {
+  width: 300px; /* Slightly increased width for better visibility */
+  margin-left: 0; /* Ensures the input starts from the left */
+  font-size: 14px; /* Ensures uniform font size for consistency */
+}
+
+/* Sales Table */
+.sales-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+  box-shadow: var(--box-shadow);
+  border-radius: 16px; /* Rounded corners for the table */
+  overflow: hidden;
+}
+
+.sales-table th,
+.sales-table td {
+  padding: 14px;
+  text-align: left;
+  border: 1px solid #e0e0e0;
+  font-size: 15px;
+}
+
+.sales-table th {
+  background-color: var(--primary-color); /* Use primary color for table headers */
+  color: #ffffff; /* White text on the header */
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* Status Coloring */
+.sales-table tr.complete {
+  background-color: var(--success-color); /* Success color for completed orders */
+  color: #fff; /* White text */
+}
+
+.sales-table tr.cancelled {
+  background-color: var(--cancel-color); /* Cancel color for cancelled orders */
+  color: #fff; /* White text */
+}
+
+/* Total Sales */
+.total-sales h3 {
+  font-size: 20px;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    justify-content: space-around;
+    position: relative;
+    padding: 15px 10px;
+  }
+
+  .header,
+  .sales-report {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .sales-table th,
+  .sales-table td {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  .filters {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filters input,
+  .filters select,
+  .filters button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
+
+/* === Animations === */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+/* Style for "No data found" message */
+#no-data-message {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #888;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+/* Hide total sales when no data is found */
+.sales-report .total-sales {
+  display: block; /* Default state is visible */
+}

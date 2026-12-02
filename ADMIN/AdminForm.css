@@ -1,0 +1,417 @@
+:root {
+    --primary-color: #3E2723;
+    --secondary-color: #A1887F;
+    --accent-color: #FBC02D;
+    --background-color: #FDFBF9;
+    --text-color: #ffffff;
+    --hover-color: #6D4C41;
+    --hover-text-color: #2D2D2D;
+    --card-radius: 12px;
+    --box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    --transition-speed: 0.3s;
+    --font-stack: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* === Base Styles === */
+body {
+    margin: 0;
+    font-family: var(--font-stack);
+    background-color: var(--background-color);
+    color: #333;
+}
+
+.logo {
+    width: 170px;
+    margin: 0 auto 20px;
+    display: block;
+}
+
+/* === Navbar === */
+.navbar {
+    width: 220px;
+    height: 100vh;
+    background-color: var(--primary-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 15px;
+    box-shadow: var(--box-shadow);
+}
+
+.navbar h2 {
+    color: var(--accent-color);
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* === Navbar Links and Logout === */
+.navbar a,
+.logout a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-color);
+    text-decoration: none;
+    margin: 10px 0;
+    padding: 12px 20px;
+    border-radius: var(--card-radius);
+    font-weight: 500;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* === Change button hover for general navbar links === */
+.navbar a:hover {
+    background-color: var(--hover-color);
+    color: var(--accent-color);
+}
+
+/* === Change button hover specifically for logout link === */
+.logout a:hover {
+    background-color: #ed2939; /* Set the hover color to red */
+    color: #fff; /* Optional: set text color to white */
+}
+
+.logout {
+    margin-top: auto;
+    padding-bottom: 20px;
+}
+
+.logout {
+    margin-top: auto;
+    padding-bottom: 20px;
+}
+
+/* === Header === */
+.header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px;
+    margin-left: 220px;
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    box-shadow: var(--box-shadow);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+}
+
+/* === Main Content === */
+.main-content {
+    margin-left: 240px;
+    padding: 30px;
+    transition: margin-left var(--transition-speed);
+}
+
+/* === Customer Table === */
+.customer-table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background-color: #fff;
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+}
+
+.customer-table th,
+.customer-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.customer-table th {
+    background-color: var(--primary-color);
+    color: white;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.customer-table td a {
+    color: var(--primary-color);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.customer-table td a:hover {
+    text-decoration: underline;
+}
+
+.customer-table button {
+    padding: 10px 16px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color var(--transition-speed);
+}
+
+.approve-btn {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.approve-btn:hover {
+    background-color: #45a049;
+}
+
+.reject-btn {
+    background-color: #f44336;
+    color: white;
+}
+
+.reject-btn:hover {
+    background-color: #e53935;
+}
+
+/* Overlay */
+.overlay {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%; /* Ensure it covers the full screen */
+    background-color: rgba(61, 61, 61, 0.7);
+    overflow: auto;
+    /* Removed animation */
+}
+
+/* Make overlay content auto-adjustable, but not movable */
+.overlay-content {
+    background-color: #fff;
+    margin: 5% auto; /* Auto margin to center */
+    padding: 20px;
+    max-width: 100%; /* Allow container to take up 90% of screen width */
+    width: 1000px;
+    max-height: 450px; /* Ensure the overlay doesn't exceed 80% of the screen height */
+    height: auto; /* Allow height to adjust based on content */
+    position: relative;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow-y: auto; /* Allow scrolling if content overflows vertically */
+    font-size: 14px;
+    box-sizing: border-box;
+    pointer-events: auto; /* Prevent accidental drag events */
+}
+
+/* Close button */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 30px;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-weight: bold;
+    transition: color 0.3s ease; /* Removed transform */
+}
+
+/* Title in overlay content */
+.overlay-content h3 {
+    color: var(--primary-color);
+    font-size: 20px;
+    margin-bottom: 15px;
+    font-weight: 600;
+    text-align: center;
+    padding-right: 50px; /* Space between close button and background */
+}
+
+/* Adjust close button position to give more space */
+.close-btn {
+    top: 10px; /* Reduce space from the top */
+    right: 10px; /* Reduce space from the right edge */
+}
+
+.close-btn:hover {
+    color: var(--accent-color);
+    /* Removed transform scale */
+}
+
+/* Paragraph in overlay content */
+.overlay-content p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+/* Order Details Table */
+#order-details table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#order-details th,
+#order-details td {
+    padding: 15px;
+    text-align: left;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    transition: background-color 0.3s ease; /* Removed transform */
+}
+
+#order-details th {
+    background-color: var(--hover-color);
+    color: #fff;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-align: center;
+}
+
+#order-details td {
+    background-color: #f9f9f9;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+#order-details tr:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+    /* Removed transform scale */
+}
+
+/* === Responsive Design === */
+@media (max-width: 768px) {
+    .overlay-content {
+        width: 95%;
+        padding: 15px;
+        max-height: 70vh; /* Ensure content is constrained to 70% of the screen height */
+    }
+
+    .close-btn {
+        top: 10px;
+        right: 10px;
+        font-size: 28px;
+    }
+
+    .overlay-content h3 {
+        font-size: 18px;
+    }
+
+    .overlay-content p {
+        font-size: 13px;
+    }
+
+    #order-details th,
+    #order-details td {
+        font-size: 12px;
+        padding: 10px;
+    }
+}
+
+/* Order item row container */
+.order-item-row {
+    display: flex;
+    justify-content: space-between; /* Distribute content evenly in the row */
+    align-items: center; /* Align vertically */
+    margin-bottom: 10px;
+    gap: 20px; /* Space between Delivery Address and Delivery Date */
+}
+
+/* Delivery Address container */
+.delivery-address-container {
+    flex: 1; /* Allow the address to take available space */
+}
+
+/* Delivery Date Container */
+.delivery-date-container {
+    display: flex;
+    justify-content: flex-start; /* Align left for delivery date */
+    gap: 10px; /* Space between delivery date and buttons */
+    align-items: center;
+    flex: 1; /* Allow it to take available space */
+}
+
+/* Button container (to place Edit and Save buttons on the right side) */
+.button-container {
+    display: flex;
+    justify-content: flex-end; /* Align buttons to the right */
+    gap: 10px; /* Space between buttons */
+}
+
+/* Adjust layout for smaller screens */
+@media (max-width: 768px) {
+    .order-item-row {
+        flex-direction: column; /* Stack items vertically on smaller screens */
+        align-items: flex-start;
+    }
+
+    .delivery-date-container {
+        flex-direction: column; /* Stack delivery date and buttons vertically on small screens */
+    }
+}
+h3 {
+    background-color: #3E2723; /* Background color */
+    padding: 15px 10px; /* Increased top and bottom padding for more height */
+    border-radius: 8px; /* Rounded corners */
+    color: white !important; /* Force white text color */
+    font-size: 18px; /* Adjust the font size */
+    font-weight: 600; /* Font weight */
+}
+
+#container {
+    padding: 50px; /* Add padding around the container for spacing */
+}
+
+/* Wrapper for both filter and search */
+.top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #f4f4f4; /* unified background */
+    border-radius: 8px;
+    flex-wrap: wrap; /* allows stacking on small screens */
+}
+
+/* Inner sections no longer need background or margin */
+.filter-section,
+.search-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: none;
+    margin-bottom: 0;
+    padding: 0;
+}
+
+/* Labels */
+.filter-section label,
+.search-section label {
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+/* Inputs */
+.filter-section input,
+.search-section input {
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Increased width for the search bar */
+.search-section input {
+    width: 300px; /* Slightly increased width for better visibility */
+    margin-left: 0; /* Ensures the input starts from the left */
+    font-size: 14px; /* Ensures uniform font size for consistency */
+}
