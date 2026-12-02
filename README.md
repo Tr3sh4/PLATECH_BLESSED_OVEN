@@ -70,7 +70,3 @@ PLATECH_BLESSED_OVEN/
    - Customer website: `http://localhost/blessed-oven/LANDINGPAGE/LandingPage.php`
    - Cashier: `http://localhost/blessed-oven/CASHIER/Cashier.html`
    - Admin: `http://localhost/blessed-oven/ADMIN/AdminLogin.php`
-
-5. **Admin login**
-   - Username: `admin`
-   - Password: `admin123`
